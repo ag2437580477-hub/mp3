@@ -3,26 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+audio{margin:12px 0;width:100%;}
+</style>
 </head>
 <body style="padding:10px;margin:0;">
-<audio id="player" controls playsinline>
+<p>音频1</p>
+<audio src="1.mp3" controls playsinline loop preload="none">
 你的浏览器不支持音频播放
 
-<script>
-const audioList = ["1.mp3","2.mp3"];
-let currentIndex = 0;
-const player = document.getElementById("player");
-player.src = audioList[currentIndex];
+<p>音频2</p>
+<audio src="2.mp3" controls playsinline loop preload="none">
+你的浏览器不支持音频播放
 
-// 播放结束切换下一首
-player.addEventListener("ended",()=>{
-    currentIndex++;
-    if(currentIndex >= audioList.length){
-        currentIndex = 0; // 回到第一首，循环整组
-    }
-    player.src = audioList[currentIndex];
-    player.play();
-})
-</script>
 </body>
 </html>
